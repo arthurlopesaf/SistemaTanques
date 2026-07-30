@@ -55,16 +55,6 @@ public class TelaPrincipalController {
 
     public void btnProcessar(ActionEvent actionEvent) {
 
-        if (txtOperador.getText().isEmpty() ||
-                txtTemperatura.getText().isEmpty() ||
-                txtNivel.getText().isEmpty()) {
-
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setHeaderText("Preencha todos os campos");
-            alert.showAndWait();
-            return;
-        }
-
         try {
 
             nome = txtOperador.getText();
@@ -106,6 +96,17 @@ public class TelaPrincipalController {
             alert.setHeaderText("Digite apenas números");
             alert.showAndWait();
         }
+
+        if (txtOperador.getText().isEmpty() ||
+                txtTemperatura.getText().isEmpty() ||
+                txtNivel.getText().isEmpty()) {
+
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setHeaderText("Preencha todos os campos");
+            alert.showAndWait();
+            return;
+        }
+
     }
 
     public void btnLigarBomba(ActionEvent actionEvent) {
